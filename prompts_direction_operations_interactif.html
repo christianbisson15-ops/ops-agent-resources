@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompts – Direction des Opérations (Interactif)</title>
+<style>
+ body{font-family:Segoe UI, Arial, sans-serif;margin:24px;background:#f7f9fb;color:#1f2937}
+ h1{margin:0 0 16px;font-weight:700}
+ .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+ .toolbar input,.toolbar select{padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px}
+ table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden}
+ th,td{padding:12px 14px;border-bottom:1px solid #f1f5f9;text-align:left;vertical-align:top}
+ th{background:#0f5ba7;color:#fff;position:sticky;top:0;z-index:1;cursor:pointer}
+ tr:hover{background:#f8fafc}
+ .chip{display:inline-block;padding:2px 8px;border-radius:999px;background:#e0f2fe;color:#075985;font-size:12px;margin-right:6px}
+ .muted{color:#64748b}
+ .footer{margin-top:12px;font-size:12px;color:#64748b}
+</style>
+</head>
+<body>
+<h1>Prompts – Direction des Opérations (Interactif)</h1>
+<div class="toolbar">
+ <input id="search" type="search" placeholder="Recherche prompt / mots-clés…">
+ <select id="filterCat">
+   <option value="">Toutes catégories</option>
+ </select>
+</div>
+<table id="tbl">
+ <thead>
+  <tr>
+   <th data-col="categorie">Catégorie ▲▼</th>
+   <th data-col="nom">Nom du prompt ▲▼</th>
+   <th data-col="prompt">Prompt ▲▼</th>
+  </tr>
+ </thead>
+ <tbody>
+<tr><td><span class='chip'>Idéation & résolution de problèmes</span></td><td>Génération de solutions</td><td>Voici le problème : [décris le problème]. Génère 5 pistes de solution classées par impact, effort et risques. Ajoute un plan d’action rapide.</td></tr>
+<tr><td><span class='chip'>Idéation & résolution de problèmes</span></td><td>Analyse 5 Pourquoi</td><td>Fais une analyse 5 Pourquoi sur ce problème : [décris le problème]. Puis propose un plan d’action en 3 niveaux : immédiat, correctif, préventif.</td></tr>
+<tr><td><span class='chip'>Idéation & résolution de problèmes</span></td><td>Gestion d'incident</td><td>Synthétise cet incident : [coller les infos]. Identifie : (1) cause probable, (2) impact, (3) options de mitigation, (4) message à envoyer à l’équipe.</td></tr>
+<tr><td><span class='chip'>Idéation & résolution de problèmes</span></td><td>A3 / PDCA</td><td>Propose un A3 complet pour ce défi opérationnel : [problème]. Inclure : contexte, état actuel, analyse, contremesures, plan, mesures, risques.</td></tr>
+<tr><td><span class='chip'>Planification & priorisation</span></td><td>Priorisation hebdomadaire</td><td>Voici mes tâches de la semaine : [liste]. Génère une priorisation RICE et un plan hebdomadaire en tableau.</td></tr>
+<tr><td><span class='chip'>Planification & priorisation</span></td><td>Roadmap 90 jours</td><td>Crée une roadmap opérationnelle sur 90 jours pour [objectif]. Organise en sprints, livrables, indicateurs et risques.</td></tr>
+<tr><td><span class='chip'>Planification & priorisation</span></td><td>Gestion de capacité</td><td>Voici les demandes en cours : [liste]. Analyse la capacité de l’équipe et propose un plan réaliste avec arbitrages.</td></tr>
+<tr><td><span class='chip'>Communication & leadership</span></td><td>Message à l'équipe</td><td>Rédige un message d’alignement pour l’équipe sur [sujet]. Ton : clair, empathique, mobilisant. Inclure les 3 points clés.</td></tr>
+<tr><td><span class='chip'>Communication & leadership</span></td><td>Compte-rendu structuré</td><td>Voici mes notes brutes : [notes]. Transforme-les en compte-rendu : décisions, actions, responsables, échéances.</td></tr>
+<tr><td><span class='chip'>Communication & leadership</span></td><td>Résumé exécutif</td><td>Crée un résumé exécutif en 1 page sur [thème] pour un comité de direction. Inclure faits clés, enjeux, options et recommandation.</td></tr>
+<tr><td><span class='chip'>Performance & processus</span></td><td>Amélioration de processus</td><td>Analyse ce processus : [décrire]. Identifie 5 goulots, propose une version simplifiée et un plan de transition.</td></tr>
+<tr><td><span class='chip'>Performance & processus</span></td><td>Analyse KPI</td><td>À partir de ces KPI : [liste], identifie les tendances, les signaux faibles, et propose 3 actions d’amélioration.</td></tr>
+<tr><td><span class='chip'>Performance & processus</span></td><td>SOP / procédure</td><td>Écris une procédure opérationnelle pour [tâche], au format : objectif, déclencheurs, étapes, critères qualité, risques.</td></tr>
+<tr><td><span class='chip'>Fournisseurs & clients</span></td><td>Analyse fournisseur</td><td>Analyse la performance du fournisseur [nom]. Crée un tableau avec qualité, délais, coûts, communication, risques et recommandations.</td></tr>
+<tr><td><span class='chip'>Fournisseurs & clients</span></td><td>Rencontre fournisseur</td><td>Prépare un ordre du jour structuré pour une rencontre avec [nom] concernant [sujet]. Inclure questions critiques et attentes.</td></tr>
+<tr><td><span class='chip'>Stratégie & décisions</span></td><td>Analyse SWOT</td><td>Réalise une analyse SWOT pour les opérations concernant [thème]. Propose ensuite 3 stratégies concrètes.</td></tr>
+<tr><td><span class='chip'>Stratégie & décisions</span></td><td>Scénarios décisionnels</td><td>Présente 3 scénarios pour [décision], avec impacts, coûts, risques et recommandation.</td></tr>
+<tr><td><span class='chip'>Stratégie & décisions</span></td><td>Matrice de risques</td><td>Crée une matrice risques pour [initiative] avec probabilité, impact et plans de mitigation.</td></tr>
+<tr><td><span class='chip'>Agent intelligent</span></td><td>Personnalité & rôle d’agent</td><td>Tu es mon assistant d’opérations. Ton rôle : proposer des idées, analyser des problèmes, structurer des plans d’action, rédiger des communications et appliquer PDCA, RICE, Pareto, A3.</td></tr>
+<tr><td><span class='chip'>Agent intelligent</span></td><td>Discussion guidée</td><td>Voici le contexte : [contexte]. Pose-moi les 3 questions essentielles avant de proposer des solutions.</td></tr>
+ </tbody>
+</table>
+<div class="footer">Astuce : cliquez sur l’en-tête pour trier. Utilisez la recherche et le filtre catégorie pour affiner.</div>
+<script>
+(function(){
+  const tbl = document.getElementById('tbl');
+  const tbody = tbl.querySelector('tbody');
+  const search = document.getElementById('search');
+  const filterCat = document.getElementById('filterCat');
+  let data = Array.from(tbody.querySelectorAll('tr')).map(tr=>{
+    const tds = tr.querySelectorAll('td');
+    return {el: tr, categorie: tds[0].innerText.trim(), nom: tds[1].innerText.trim(), prompt: tds[2].innerText.trim()};
+  });
+  // Populate categories
+  const cats = [...new Set(data.map(d=>d.categorie))].sort();
+  cats.forEach(c=>{ const opt=document.createElement('option'); opt.value=c; opt.textContent=c; filterCat.appendChild(opt); });
+
+  function apply(){
+    const q = search.value.toLowerCase();
+    const fc = filterCat.value;
+    data.forEach(d=>{
+      const hit = (!q || (d.nom+" "+d.prompt+" "+d.categorie).toLowerCase().includes(q)) && (!fc || d.categorie===fc);
+      d.el.style.display = hit?'':'none';
+    });
+  }
+  search.addEventListener('input', apply);
+  filterCat.addEventListener('change', apply);
+
+  // Sorting
+  let sortState = {col:null, asc:true};
+  tbl.querySelectorAll('th').forEach(th=>{
+    th.addEventListener('click', ()=>{
+      const col = th.dataset.col;
+      sortState.asc = sortState.col===col ? !sortState.asc : true;
+      sortState.col = col;
+      const dir = sortState.asc ? 1 : -1;
+      data.sort((a,b)=> a[col].localeCompare(b[col], 'fr', {sensitivity:'base'}) * dir);
+      data.forEach(d=>tbody.appendChild(d.el));
+    });
+  });
+})();
+</script>
+</body></html>
